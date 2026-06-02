@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h3>Worker Dashboard</h3>
+        <p>View assigned issues and update status.</p>
+    </div>
+    <span class="soft-pill"><i class="bi bi-tools"></i> Field work</span>
+</div>
+
+<div id="message"></div>
+
+<div class="box">
+    <div class="section-title">
+        <i class="bi bi-clipboard2-check"></i>
+        <h5>Assigned Issues</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Location</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+            <tbody id="workerIssues"></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

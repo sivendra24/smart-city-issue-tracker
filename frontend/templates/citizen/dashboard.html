@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h3>Citizen Dashboard</h3>
+        <p>Report and track your city issues.</p>
+    </div>
+    <span class="soft-pill"><i class="bi bi-geo-alt"></i> Live issue tracking</span>
+</div>
+
+<div id="message"></div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="box">
+            <div class="section-title">
+                <i class="bi bi-plus-circle"></i>
+                <h5>Report New Issue</h5>
+            </div>
+
+            <form id="issueForm">
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-control" id="title" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" id="description" rows="3" required></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" id="category">
+                            <option value="road_traffic">Road & Traffic</option>
+                            <option value="water_supply">Water Supply</option>
+                            <option value="electricity">Electricity</option>
+                            <option value="sanitation">Sanitation</option>
+                            <option value="public_safety">Public Safety</option>
+                            <option value="parks_gardens">Parks & Gardens</option>
+                            <option value="noise_pollution">Noise Pollution</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Priority</label>
+                        <select class="form-select" id="priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Location</label>
+                    <input type="text" class="form-control" id="location" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Image</label>
+                    <input type="file" class="form-control" id="image">
+                </div>
+
+                <button class="btn btn-primary w-100">Submit Issue</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="box">
+            <div class="section-title">
+                <i class="bi bi-list-check"></i>
+                <h5>My Issues</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Feedback</th>
+                        </tr>
+                    </thead>
+                    <tbody id="citizenIssues"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="feedbackModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modern-modal">
+            <div class="modal-header">
+                <h5 class="modal-title">Submit Feedback</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <form id="feedbackForm">
+                <div class="modal-body">
+                    <input type="hidden" id="feedbackIssueId">
+
+                    <div class="mb-3">
+                        <label class="form-label">Rating</label>
+                        <select class="form-select" id="feedbackRating" required>
+                            <option value="">Select rating</option>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Good</option>
+                            <option value="3">3 - Average</option>
+                            <option value="2">2 - Poor</option>
+                            <option value="1">1 - Bad</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Comment</label>
+                        <textarea class="form-control" id="feedbackComment" rows="4" placeholder="Share your experience"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary">Submit Feedback</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

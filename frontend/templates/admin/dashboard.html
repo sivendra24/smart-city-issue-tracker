@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-head">
+    <div>
+        <h3>Admin Dashboard</h3>
+        <p>Manage issues, assign workers, and view analytics.</p>
+    </div>
+    <span class="soft-pill"><i class="bi bi-speedometer2"></i> City operations</span>
+</div>
+
+<div id="message"></div>
+
+<div class="row g-3 mb-4" id="analyticsCards"></div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="box">
+            <div class="section-title">
+                <i class="bi bi-kanban"></i>
+                <h5>All Issues</h5>
+            </div>
+
+            <div class="row g-2 mb-3">
+                <div class="col-md-4">
+                    <select class="form-select" id="statusFilter">
+                        <option value="">All status</option>
+                        <option value="open">Open</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="resolved">Resolved</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <select class="form-select" id="categoryFilter">
+                        <option value="">All categories</option>
+                        <option value="road_traffic">Road & Traffic</option>
+                        <option value="water_supply">Water Supply</option>
+                        <option value="electricity">Electricity</option>
+                        <option value="sanitation">Sanitation</option>
+                        <option value="public_safety">Public Safety</option>
+                        <option value="parks_gardens">Parks & Gardens</option>
+                        <option value="noise_pollution">Noise Pollution</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <button class="btn btn-light w-100" id="clearFiltersBtn">Clear Filters</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Worker</th>
+                            <th>View</th>
+                            <th>Assign</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminIssues"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="box">
+            <div class="section-title">
+                <i class="bi bi-bar-chart"></i>
+                <h5>Status Chart</h5>
+            </div>
+            <canvas id="statusChart"></canvas>
+        </div>
+
+        <div class="box mt-4">
+            <div class="section-title">
+                <i class="bi bi-person-plus"></i>
+                <h5>Create Worker</h5>
+            </div>
+
+            <form id="workerForm">
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="workerName" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="workerEmail" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Phone</label>
+                    <input type="text" class="form-control" id="workerPhone">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" id="workerPassword" required>
+                </div>
+
+                <button class="btn btn-primary w-100">Create Worker</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="issueDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content modern-modal">
+            <div class="modal-header">
+                <h5 class="modal-title" id="detailTitle">Issue Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="detailBody"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
